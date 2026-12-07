@@ -1,0 +1,33 @@
+[
+ {
+  "name": "base_vortex",
+  "w": 1920,
+  "h": 1248,
+  "seeds": [
+   55
+  ],
+  "prompt": "Epic minimalist outer-space desktop wallpaper. A colossal funnel of luminous white cosmic energy pours down from the top center of the frame like a vortex or tornado of light, made of swirling silky streaks of white and pale lavender, with a glowing creamy white core and wispy grey-violet edges that dissolve into darkness. Pitch-black space all around with scattered tiny white stars. Monochrome, high contrast, cinematic, painterly, ultra detailed, empty dark corners, no text."
+ },
+ {
+  "name": "drop",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   22
+  ],
+  "prompt": "a single abstract drop of liquid mercury, organic smooth silver blob shape, floating, isolated on a pure black background, studio photograph, monochrome, glossy mirror reflections, minimal luxury"
+ },
+ {
+  "name": "cosmos",
+  "w": 1024,
+  "h": 1024,
+  "seeds": [
+   71,
+   72,
+   73,
+   74,
+   75
+  ],
+  "prompt": "black and white astrophotography of saturn, an eclipse corona, a crescent moon, a nebula or a spiral galaxy against deep black space, high contrast (one subject per seed; see README)"
+ }
+]

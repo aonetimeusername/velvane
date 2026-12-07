@@ -1,0 +1,13 @@
+[
+ {"name": "col_nebula", "prompt": "black and white astrophotography of a vast nebula, soft glowing gas clouds and dark dust lanes drifting across deep black space, tiny stars, monochrome, fine detail, calm, wide desktop wallpaper", "w": 1920, "h": 1248, "seeds": [101, 102]},
+ {"name": "col_ink", "prompt": "white ink smoke slowly blooming in black water, silky flowing tendrils, macro photograph, monochrome, high contrast, elegant, wide desktop wallpaper, empty space on the sides", "w": 1920, "h": 1248, "seeds": [111, 112]},
+ {"name": "col_silk", "prompt": "flowing dark silk fabric with soft silver highlights, gentle folds and waves, black background, monochrome studio photograph, luxurious, minimal, wide desktop wallpaper", "w": 1920, "h": 1248, "seeds": [121, 122]},
+ {"name": "col_aurora", "prompt": "monochrome aurora ribbons of light flowing over a black night sky with faint stars, silver and white, long exposure, serene, wide desktop wallpaper", "w": 1920, "h": 1248, "seeds": [131, 132]},
+ {"name": "col_chrome", "prompt": "abstract liquid chrome waves, smooth mirror metal surface with soft reflections, dark background, black and white, minimal, luxury, wide desktop wallpaper", "w": 1920, "h": 1248, "seeds": [141, 142]},
+ {"name": "col_clouds", "prompt": "dramatic black and white clouds at night lit by moonlight, slow moving cloud layers, cinematic, high contrast, wide desktop wallpaper", "w": 1920, "h": 1248, "seeds": [151, 152]},
+ {"name": "col_eclipse", "prompt": "total solar eclipse with a glowing white corona of fine flowing streamers, black disk, deep black sky, black and white astrophotography, centered, wide desktop wallpaper", "w": 1920, "h": 1248, "seeds": [161, 162]},
+ {"name": "col_dunes", "prompt": "silver sand dunes under moonlight with wind-blown sand streaming over the crests, black and white, minimal, cinematic, wide desktop wallpaper", "w": 1920, "h": 1248, "seeds": [171, 172]},
+ {"name": "col_ocean", "prompt": "black and white long exposure photograph of a calm sea at night under a full moon, silky smooth water and soft low mist, distant horizon, dark sky with faint stars, minimal, serene, wide desktop wallpaper", "w": 1920, "h": 1248, "seeds": [181, 182]},
+ {"name": "col_mist", "prompt": "black and white photograph of layered mountain ridges fading into soft drifting fog at dawn, silver mist flowing through the valleys, minimal, calm, atmospheric, wide desktop wallpaper", "w": 1920, "h": 1248, "seeds": [191, 192]},
+ {"name": "col_rain", "prompt": "black and white photograph of rain falling at night, long silver streaks of raindrops lit from the side against a deep black background, cinematic, minimal, wide desktop wallpaper", "w": 1920, "h": 1248, "seeds": [201, 202]}
+]

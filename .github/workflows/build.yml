@@ -1,0 +1,23 @@
+name: build
+on:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: brew install xcodegen
+      - name: LivePhotoKit tests
+        run: cd Packages/LivePhotoKit && swift test
+      - name: Mac app and tests
+        run: |
+          xcodegen
+          xcodebuild test -project Velvane.xcodeproj -scheme Velvane CODE_SIGNING_ALLOWED=NO
+      - name: iPhone app
+        run: |
+          cd iOS && xcodegen
+          xcodebuild -project VelvanePhone.xcodeproj -scheme VelvanePhone -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO build
+      - name: Public-safety check
+        run: tools/check-public.sh

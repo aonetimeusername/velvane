@@ -1,0 +1,6 @@
+[
+ {"name": "ph_nebula", "prompt": "black and white astrophotography of a tall nebula rising like a pillar of glowing gas through deep black space, fine dust, tiny stars, monochrome, vertical phone wallpaper, calm, empty dark area at the top", "w": 960, "h": 2080, "seeds": [201]},
+ {"name": "ph_ink", "prompt": "white ink smoke rising in black water as a single elegant plume, silky tendrils, macro photograph, monochrome, vertical phone wallpaper, dark empty space at the top", "w": 960, "h": 2080, "seeds": [211]},
+ {"name": "ph_aurora", "prompt": "monochrome aurora curtain of silver light flowing down a black night sky with faint stars, long exposure, vertical phone wallpaper, dark top", "w": 960, "h": 2080, "seeds": [221]},
+ {"name": "ph_silk", "prompt": "flowing dark silk fabric with soft silver highlights cascading vertically, black background, monochrome, luxurious, vertical phone wallpaper", "w": 960, "h": 2080, "seeds": [231]}
+]

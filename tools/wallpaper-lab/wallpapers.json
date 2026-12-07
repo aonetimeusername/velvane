@@ -1,0 +1,82 @@
+{
+ "vortex": {
+  "note": "Vortex: the funnel narrows into the tip of a mercury drop (base: base_vortex.png from jobs_vortex.json, object: drop.png)",
+  "swap": {
+   "base": "out/base_vortex.png",
+   "object": "out/drop.png",
+   "out": "out/vortex/vortex",
+   "anchor": "1580,1430",
+   "height": 380,
+   "cut_y": 0,
+   "lift": 50,
+   "erase": "poly:1530,1410,1630,1410,1640,1560,1645,1685,1520,1685,1525,1560;ellipse:1578,1659,172,26,14;ellipse:1458,1658,18,16,0",
+   "mouth": 0,
+   "thr": 0.09,
+   "squeeze": 5.3,
+   "squeeze_h": 8,
+   "feed": 30,
+   "hold": 0.8,
+   "display_w": 1800
+  },
+  "animate": {
+   "base": "out/vortex/vortex_plate.png",
+   "overlay": "out/vortex/vortex_object.png",
+   "figure": "",
+   "tip": "1580,1380",
+   "ring": "",
+   "axis_top": 1500,
+   "pour": -1,
+   "tip_taper": 25,
+   "stars": 1500,
+   "seconds": 20,
+   "fps": 30,
+   "crf": 14,
+   "keyint": 0
+  }
+ },
+ "vortex_phone": {
+  "note": "Vortex for iPhone (1320x2868), 3 s Live Photo motion",
+  "reframe": {
+   "src": "out/vortex/vortex_plate.png",
+   "out": "out/vortex/phone_base.png",
+   "size": "1320x2868",
+   "scale": 1.2,
+   "anchor_src": "1580,1380",
+   "anchor_dst": "660,1865",
+   "top_fade": 0.36,
+   "top_dark": 0.32
+  },
+  "swap": {
+   "base": "out/vortex/phone_base.png",
+   "object": "out/drop.png",
+   "out": "out/vortex/phone",
+   "anchor": "660,1865",
+   "height": 456,
+   "cut_y": 0,
+   "mouth": 0,
+   "thr": 0.09,
+   "glow": 0,
+   "spill": 1.0,
+   "display_w": 440
+  },
+  "animate": {
+   "base": "out/vortex/phone_plate.png",
+   "overlay": "out/vortex/phone_object.png",
+   "figure": "",
+   "tip": "660,1865",
+   "ring": "",
+   "axis_top": 564,
+   "pour": -1,
+   "tip_taper": 30,
+   "stars": 950,
+   "seconds": 3,
+   "fps": 30,
+   "crf": 16,
+   "keyint": 0,
+   "spin_cycles": 2,
+   "cycles": 2,
+   "spin_disp": 240,
+   "disp": 110
+  }
+ }
+}

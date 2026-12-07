@@ -1,0 +1,7 @@
+[
+ {"id": "vortex", "title": "Vortex", "photo": "vortex.heic", "movie": "vortex.mov", "preview": "vortex-loop.mp4"},
+ {"id": "nebula", "title": "Nebula", "photo": "nebula.heic", "movie": "nebula.mov", "preview": "nebula-loop.mp4"},
+ {"id": "ink", "title": "Ink", "photo": "ink.heic", "movie": "ink.mov", "preview": "ink-loop.mp4"},
+ {"id": "aurora", "title": "Aurora", "photo": "aurora.heic", "movie": "aurora.mov", "preview": "aurora-loop.mp4"},
+ {"id": "silk", "title": "Silk", "photo": "silk.heic", "movie": "silk.mov", "preview": "silk-loop.mp4"}
+]

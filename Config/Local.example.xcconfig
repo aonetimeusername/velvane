@@ -1,0 +1,9 @@
+// Copy to Config/Local.xcconfig and fill in. Local.xcconfig is ignored by git.
+//
+// Your Apple developer team (Xcode → Settings → Accounts; a free Apple ID works for local builds).
+DEVELOPMENT_TEAM = ABCDE12345
+// A reverse-DNS prefix you own; bundle IDs become <prefix>, <prefix>.engine, <prefix>.widgets.
+VELVANE_BUNDLE_PREFIX = com.example.velvane
+// For a Developer ID build (outside the App Store), uncomment:
+// CODE_SIGN_STYLE = Manual
+// CODE_SIGN_IDENTITY = Developer ID Application

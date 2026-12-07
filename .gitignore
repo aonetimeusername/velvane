@@ -1,0 +1,17 @@
+# build products
+build/
+.build/
+DerivedData/
+*.xcodeproj/
+!Velvane.xcodeproj/project.xcworkspace/
+.swiftpm/
+# local, per-developer settings (team, bundle prefix) and night notes
+Config/Local.xcconfig
+Local/
+GOAL.md
+MORNING.md
+# macOS
+.DS_Store
+iOS/build/
+docs/screenshots/checks/
+NIGHT-PLAN.md

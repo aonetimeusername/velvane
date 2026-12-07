@@ -1,0 +1,157 @@
+name: Velvane
+options:
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+settings:
+  base:
+    ARCHS: arm64 x86_64
+    ONLY_ACTIVE_ARCH: NO
+targets:
+  Velvane:
+    type: application
+    platform: macOS
+    sources:
+      - Mac/App
+      - Mac/Shared
+      - Shared
+      - path: Content/Wallpapers
+        type: folder
+        buildPhase: resources
+    info:
+      path: Mac/App/Info.plist
+      properties:
+        CFBundleDisplayName: Velvane
+        CFBundleName: Velvane
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        LSApplicationCategoryType: public.app-category.lifestyle
+        NSHumanReadableCopyright: "MIT License"
+        # macOS asks on the app's behalf when its engine controls Spotify or Music (the app is the responsible process)
+        NSAppleEventsUsageDescription: "Velvane controls playback (play, pause, next) in Spotify and Music from the island."
+        NSCalendarsFullAccessUsageDescription: "Velvane shows your next events in the island and reminds you before they start. Nothing leaves your Mac."
+        NSAudioCaptureUsageDescription: "Velvane listens to Spotify and Music only to move the island's bars with the sound. Nothing is recorded or sent."
+        NSCameraUsageDescription: "The island's mirror shows your camera while you look at it. Nothing is recorded or sent."
+        VelvaneAppGroup: $(VELVANE_APP_GROUP)
+        VelvaneBundlePrefix: $(VELVANE_BUNDLE_PREFIX)
+    entitlements:
+      path: Mac/App/Velvane.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - $(VELVANE_APP_GROUP)
+        com.apple.security.automation.apple-events: true
+        com.apple.security.personal-information.calendars: true
+        com.apple.security.device.camera: true
+    dependencies:
+      - target: VelvaneWidgets
+        embed: true
+      - target: VelvaneEngine
+        embed: true
+        codeSign: true
+        copy:
+          destination: wrapper
+          subpath: Contents/Library/LoginItems
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(VELVANE_BUNDLE_PREFIX)
+        PRODUCT_NAME: Velvane
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  VelvaneEngine:
+    type: application
+    platform: macOS
+    sources:
+      - Mac/Engine
+      - Mac/Shared
+      - Shared
+    info:
+      path: Mac/Engine/Info.plist
+      properties:
+        CFBundleDisplayName: Velvane Engine
+        CFBundleName: VelvaneEngine
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        LSUIElement: true
+        LSMultipleInstancesProhibited: true
+        NSAppleEventsUsageDescription: "Velvane controls playback (play, pause, next) in Spotify and Music from the island."
+        NSCalendarsFullAccessUsageDescription: "Velvane shows your next events in the island and reminds you before they start. Nothing leaves your Mac."
+        NSAudioCaptureUsageDescription: "Velvane listens to Spotify and Music only to move the island's bars with the sound. Nothing is recorded or sent."
+        NSCameraUsageDescription: "The island's mirror shows your camera while you look at it. Nothing is recorded or sent."
+        VelvaneAppGroup: $(VELVANE_APP_GROUP)
+        VelvaneBundlePrefix: $(VELVANE_BUNDLE_PREFIX)
+    entitlements:
+      path: Mac/Engine/VelvaneEngine.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - $(VELVANE_APP_GROUP)
+        com.apple.security.automation.apple-events: true
+        com.apple.security.personal-information.calendars: true
+        com.apple.security.device.camera: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(VELVANE_BUNDLE_PREFIX).engine
+        PRODUCT_NAME: VelvaneEngine
+        SKIP_INSTALL: YES
+  VelvaneWidgets:
+    type: app-extension
+    platform: macOS
+    sources:
+      - Mac/Widgets
+      - Mac/Shared
+      - Shared
+    info:
+      path: Mac/Widgets/Info.plist
+      properties:
+        CFBundleDisplayName: Velvane
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        VelvaneAppGroup: $(VELVANE_APP_GROUP)
+        VelvaneBundlePrefix: $(VELVANE_BUNDLE_PREFIX)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Mac/Widgets/VelvaneWidgets.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.application-groups:
+          - $(VELVANE_APP_GROUP)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(VELVANE_BUNDLE_PREFIX).widgets
+        PRODUCT_NAME: VelvaneWidgets
+        SKIP_INSTALL: YES
+  VelvaneTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Mac/Tests
+      - Mac/Shared
+      - Shared
+      - path: Mac/Engine/NowPlaying.swift
+      - path: Mac/Engine/IslandGeometry.swift
+      - path: Mac/Engine/PauseRules.swift
+      - path: Mac/App/PlaygroundAvailability.swift
+      - path: Mac/App/DesktopWidgets.swift
+      - path: Mac/App/DeskGeometry.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(VELVANE_BUNDLE_PREFIX).tests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""
+schemes:
+  Velvane:
+    build:
+      targets:
+        Velvane: all
+        VelvaneTests: [test]
+    test:
+      targets:
+        - VelvaneTests

@@ -1,0 +1,126 @@
+{
+  "wallpapers": [
+    {
+      "id": "sea",
+      "title": "Moonlit Sea",
+      "still": "sea.jpg",
+      "loop": "sea.mp4",
+      "credit": "Generated with Z-Image-Turbo (Apache-2.0), animated with the Velvane wallpaper lab"
+    },
+    {
+      "id": "dunes",
+      "title": "Dunes",
+      "still": "dunes.jpg",
+      "loop": "dunes.mp4",
+      "credit": "Generated with Z-Image-Turbo (Apache-2.0), animated with the Velvane wallpaper lab"
+    },
+    {
+      "id": "mist",
+      "title": "Mountain Mist",
+      "still": "mist.jpg",
+      "loop": "mist.mp4",
+      "credit": "Generated with Z-Image-Turbo (Apache-2.0), animated with the Velvane wallpaper lab"
+    },
+    {
+      "id": "clouds",
+      "title": "Night Clouds",
+      "still": "clouds.jpg",
+      "loop": "clouds.mp4",
+      "credit": "Generated with Z-Image-Turbo (Apache-2.0), animated with the Velvane wallpaper lab"
+    },
+    {
+      "id": "silk",
+      "title": "Silk",
+      "still": "silk.jpg",
+      "loop": "silk.mp4",
+      "credit": "Generated with Z-Image-Turbo (Apache-2.0), animated with the Velvane wallpaper lab"
+    },
+    {
+      "id": "chrome",
+      "title": "Liquid Chrome",
+      "still": "chrome.jpg",
+      "loop": "chrome.mp4",
+      "credit": "Generated with Z-Image-Turbo (Apache-2.0), animated with the Velvane wallpaper lab"
+    },
+    {
+      "id": "eclipse",
+      "title": "Eclipse",
+      "still": "eclipse.jpg",
+      "loop": "eclipse.mp4",
+      "credit": "Generated with Z-Image-Turbo (Apache-2.0), animated with the Velvane wallpaper lab"
+    },
+    {
+      "id": "ink",
+      "title": "Ink",
+      "still": "ink.jpg",
+      "loop": "ink.mp4",
+      "credit": "Generated with Z-Image-Turbo (Apache-2.0), animated with the Velvane wallpaper lab"
+    },
+    {
+      "id": "vortex",
+      "title": "Vortex",
+      "still": "vortex.jpg",
+      "loop": "vortex.mp4",
+      "credit": "Generated with Z-Image-Turbo (Apache-2.0), animated with the Velvane wallpaper lab"
+    },
+    {
+      "id": "aurora",
+      "title": "Aurora",
+      "still": "aurora.jpg",
+      "loop": "aurora.mp4",
+      "credit": "Generated with Z-Image-Turbo (Apache-2.0), animated with the Velvane wallpaper lab"
+    },
+    {
+      "id": "nebula",
+      "title": "Nebula",
+      "still": "nebula.jpg",
+      "loop": "nebula.mp4",
+      "credit": "Generated with Z-Image-Turbo (Apache-2.0), animated with the Velvane wallpaper lab"
+    },
+    {
+      "id": "rain",
+      "title": "Night Rain",
+      "still": "rain.jpg",
+      "loop": "rain.mp4",
+      "credit": "Generated with Z-Image-Turbo (Apache-2.0), animated with the Velvane wallpaper lab"
+    }
+  ],
+  "sets": [
+    {
+      "id": "nature",
+      "title": "Nature",
+      "pictures": [
+        "dunes.jpg",
+        "sea.jpg",
+        "mist.jpg",
+        "clouds.jpg",
+        "rain.jpg",
+        "aurora.jpg"
+      ]
+    },
+    {
+      "id": "opart",
+      "title": "Op-art",
+      "pictures": [
+        "sphere.jpg",
+        "meridians.jpg",
+        "torus.jpg",
+        "spiral.jpg",
+        "hyper.jpg",
+        "rings.jpg"
+      ]
+    },
+    {
+      "id": "cosmos",
+      "title": "Cosmos",
+      "pictures": [
+        "eclipse.jpg",
+        "moon.jpg",
+        "saturn.jpg",
+        "nebula.jpg",
+        "spiral.jpg",
+        "cloud.jpg"
+      ]
+    }
+  ]
+}

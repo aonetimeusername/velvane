@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>Velvane Engine</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>VelvaneEngine</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
+	<key>LSMultipleInstancesProhibited</key>
+	<true/>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Velvane controls playback (play, pause, next) in Spotify and Music from the island.</string>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>Velvane listens to Spotify and Music only to move the island's bars with the sound. Nothing is recorded or sent.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Velvane shows your next events in the island and reminds you before they start. Nothing leaves your Mac.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>The island's mirror shows your camera while you look at it. Nothing is recorded or sent.</string>
+	<key>VelvaneAppGroup</key>
+	<string>$(VELVANE_APP_GROUP)</string>
+	<key>VelvaneBundlePrefix</key>
+	<string>$(VELVANE_BUNDLE_PREFIX)</string>
+</dict>
+</plist>

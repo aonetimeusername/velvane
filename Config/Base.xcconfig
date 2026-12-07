@@ -1,0 +1,20 @@
+// Build settings shared by every target. Your own team and bundle prefix go in Config/Local.xcconfig
+// (copy Config/Local.example.xcconfig); that file is not in git.
+
+VELVANE_BUNDLE_PREFIX = studio.nazaroff.velvane
+// Sign to Run Locally by default; set your team in Local.xcconfig to get widgets and the shared container.
+CODE_SIGN_STYLE = Automatic
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =
+
+MARKETING_VERSION = 1.0.0
+CURRENT_PROJECT_VERSION = 1
+MACOSX_DEPLOYMENT_TARGET = 15.0
+SWIFT_VERSION = 5.0
+ENABLE_HARDENED_RUNTIME = YES
+DEAD_CODE_STRIPPING = YES
+
+#include? "Local.xcconfig"
+
+// derived from the values above (after Local.xcconfig, so they follow your prefix and team)
+VELVANE_APP_GROUP = $(DEVELOPMENT_TEAM).$(VELVANE_BUNDLE_PREFIX)
