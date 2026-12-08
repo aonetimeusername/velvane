@@ -60,6 +60,14 @@ final class AppModel: ObservableObject {
     func setLaunchAtLogin(_ on: Bool) {
         do { if on { try engineService.register() } else { try engineService.unregister() } } catch { NSLog("Velvane login item: \(error)") }
         loginEnabled = engineService.status == .enabled
+        // Switching it off ends the copy macOS started at login. If that was the one running, start it again from
+        // here (when another copy is still running, the new one leaves at once).
+        if !on, config.onboarded {
+            Task { @MainActor [weak self] in
+                try? await Task.sleep(for: .seconds(1.5))
+                self?.startEngine()
+            }
+        }
     }
 
     private func readEngineState() {

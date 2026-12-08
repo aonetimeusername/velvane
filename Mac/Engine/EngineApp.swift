@@ -8,6 +8,15 @@ final class EngineApp: NSObject, NSApplicationDelegate {
     private var config = VelvaneConfig.load()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        // One engine at a time. Turning on "Open at login" while the engine runs makes macOS start a second copy
+        // (launchd doesn't ask LaunchServices); two would draw two wallpapers and two islands and undo each
+        // other's play/pause. The newer copy leaves quietly. The hidden check runs beside the real engine on purpose.
+        if !EngineDebug.hidden, let id = Bundle.main.bundleIdentifier {
+            let me = ProcessInfo.processInfo.processIdentifier
+            if NSRunningApplication.runningApplications(withBundleIdentifier: id).contains(where: { $0.processIdentifier != me && !$0.isTerminated }) {
+                exit(0)
+            }
+        }
         let dnc = DistributedNotificationCenter.default()
         dnc.addObserver(self, selector: #selector(reload), name: VelvaneSignal.reload, object: nil)
         dnc.addObserver(self, selector: #selector(quit), name: VelvaneSignal.quit, object: nil)

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- Turning on "Open at login" while Velvane was running started a second copy of the wallpaper and the island, and play/pause sent from outside the island cancelled itself out. Now only one copy ever runs.
+- Turning "Open at login" off no longer stops the wallpaper and the island when they were started at login.
+
 ## 1.0.0
 
 The first public release.

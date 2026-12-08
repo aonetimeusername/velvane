@@ -41,6 +41,12 @@ enum Screenshots {
         // screen without a notch the hidden island must draw nothing.
         let checks = dir.appendingPathComponent("checks", isDirectory: true)
         try? FileManager.default.createDirectory(at: checks, withIntermediateDirectories: true)
+        // the first run as people see it: over the default wallpaper, not the README's
+        let shown = model.config.wallpaper
+        model.config.wallpaper = WallpaperChoice()
+        ok = snapshot(Curtain(begin: {}).environmentObject(model).environment(\.colorScheme, .dark), window,
+                      checks.appendingPathComponent("welcome-default.png")) && ok
+        model.config.wallpaper = shown
         let panels: [(String, IslandModel.Mode, Bool)] = [("panel-hidden", .hidden, true), ("panel-hidden-no-notch", .hidden, false),
                                                           ("panel-compact", .compact, true), ("panel-expanded", .expanded, true)]
         for (name, mode, hasNotch) in panels {
