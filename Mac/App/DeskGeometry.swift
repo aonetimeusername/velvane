@@ -17,6 +17,10 @@ struct DeskGeometry: Equatable {
     static let sample = DeskGeometry(screen: CGSize(width: 1512, height: 982), menuBar: 37, notch: CGRect(x: 663, y: 0, width: 186, height: 32))
     var visibleSize: CGSize { CGSize(width: screen.width, height: screen.height - menuBar) }
 
+    /// The window is the screen in miniature, so its height always follows the screen's proportions.
+    static let minWindowWidth: CGFloat = 1120
+    func windowHeight(for width: CGFloat) -> CGFloat { (width * screen.height / max(1, screen.width)).rounded() }
+
     /// Live tiles and widgets line up on macOS's widget grid: 16 pt from the edges, 180 pt apart. A spot near a
     /// grid line snaps to it (from the left or from the right edge); hold Option to place freely.
     func snapped(_ p: CGPoint, size: CGSize) -> CGPoint {

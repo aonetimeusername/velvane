@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.2
+
+- The window keeps your screen's shape, so there's no black strip along the bottom on 16:9 displays.
+- After **Begin** the new clock is selected, ready to change, and the welcome screen says what Begin sets out.
+- On a first run the island stays at the top when nothing plays: the time beside the notch, or a dot on Macs without one. Point at it to open it.
+- The island in the window shows your own time and charge.
+- On a short screen a tag's Duplicate and Remove stay in sight while its rows scroll.
+- The Full Disk Access note moved from the desk into the Add panel, under macOS widgets.
+- Headings in the window are set in the system font.
+- Uncork left the app menu; it's in the island settings, next to the live activities it shows.
+
 ## 1.0.1
 
 - Turning on "Open at login" while Velvane was running started a second copy of the wallpaper and the island, and play/pause sent from outside the island cancelled itself out. Now only one copy ever runs.

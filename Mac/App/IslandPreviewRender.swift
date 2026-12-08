@@ -262,6 +262,9 @@ struct IslandDemoView: View {
     var frozenAt: Double? = nil
     var speed: IslandSettings.Speed = .normal
     var peeks = true
+    /// In the app (not in screenshots): this Mac's own time and charge, and no battery on a Mac without one, so the
+    /// sample never contradicts the menu bar above it.
+    var live = false
     private static let base = IslandScript.demo(notch: CGSize(width: 180, height: 32))
 
     var body: some View {
@@ -269,10 +272,24 @@ struct IslandDemoView: View {
         script.motion = IslandMotion(speed: speed)
         script.peeks = peeks
         let s = script
+        let charge = live ? Charge.percent() : nil
         return TimelineView(.animation(minimumInterval: 1.0 / 60, paused: frozenAt != nil)) { clock in
             let t = frozenAt ?? clock.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: s.duration)
-            let f = s.frame(at: t)
+            let f = live ? Self.onThisMac(s.frame(at: t), at: clock.date, charge: charge) : s.frame(at: t)
             IslandView(model: f.model, pose: f.pose, playing: f.playing, swap: f.swap, pulse: f.pulse, page: f.page, now: f.now)
         }
+    }
+
+    /// The same frame moved to the real clock (tracks keep their place) with the real charge or none.
+    private static func onThisMac(_ frame: IslandScript.Frame, at date: Date, charge: Int?) -> IslandScript.Frame {
+        var f = frame
+        let shift = date.timeIntervalSince(f.now)
+        f.now = date
+        f.model.now = date
+        f.model.nowPlaying?.updated.addTimeInterval(shift)
+        f.model.previous?.updated.addTimeInterval(shift)
+        f.model.lingering?.updated.addTimeInterval(shift)
+        f.model.battery = charge.map { IslandBattery(percent: $0, pluggedIn: false, charging: false) }
+        return f
     }
 }

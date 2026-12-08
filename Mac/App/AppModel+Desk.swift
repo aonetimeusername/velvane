@@ -6,7 +6,7 @@ import WidgetKit
 
 /// What the Desk screen does: where things are, adding, moving and changing them.
 extension AppModel {
-    var desk: DeskGeometry { isPreview ? .sample : .current() }
+    var desk: DeskGeometry { deskOverride ?? (isPreview ? .sample : .current()) }
 
     // MARK: macOS widgets
 
@@ -169,7 +169,6 @@ extension AppModel {
 
     static let sampleWidgets: [DesktopWidgets.Placed] = [
         .init(id: "s1", extensionID: DesktopWidgets.extensionID, kind: "vitrina.label", family: 2, frame: CGRect(x: 16, y: 53, width: 344, height: 164)),
-        .init(id: "s2", extensionID: DesktopWidgets.extensionID, kind: "vitrina.clock", family: 1, frame: CGRect(x: 16, y: 233, width: 164, height: 164)),
         .init(id: "s3", extensionID: DesktopWidgets.extensionID, kind: "vitrina.nowplaying", family: 2, frame: CGRect(x: 1152, y: 53, width: 344, height: 164)),
     ]
 }
@@ -275,6 +274,10 @@ extension AppModel {
     /// on the left, and two changing-picture tiles, one at each side.
     func dressDefaults() {
         let geo = desk
+        if !config.onboarded {
+            config.island.showWhenIdle = true
+            config.island.idleStyle = geo.notch == nil ? .dot : .clock
+        }
         if config.items.isEmpty {
             var clock = DeskItem(kind: .clock, x: 64, y: geo.screen.height - 300, width: 520, height: 200)
             clock.font = .didot; clock.fontSize = 120; clock.seconds = false; clock.showDate = true; clock.align = .leading

@@ -35,6 +35,7 @@ struct DeskCanvas: View {
     @State private var dropping = false
     @State private var hovered: String?
     @State private var tagHeight: CGFloat = 320
+    @State private var footHeight: CGFloat = 44
 
     var body: some View {
         let geo = model.desk
@@ -89,7 +90,7 @@ struct DeskCanvas: View {
         if moving == nil, resizing == nil, resizingItem == nil, let sel = selection, let r = rect(of: sel, s) {
             let w: CGFloat = 256, bar = geo.menuBar * s, margin: CGFloat = 16
             // as tall as it needs, never taller than the desk; beside the thing's top, moved up if it would run off
-            let h = min(tagHeight, size.height - bar - margin * 2)
+            let h = min(tagHeight + footHeight, size.height - bar - margin * 2)
             let y = min(max(bar + margin, r.minY), size.height - margin - h)
             // the side that fits and covers less of the other things on the desk
             let rightX = r.maxX + 12, leftX = r.minX - 12 - w
@@ -97,17 +98,21 @@ struct DeskCanvas: View {
             let right = fitsRight && (!fitsLeft || covered(CGRect(x: rightX, y: y, width: w, height: h), s, except: sel)
                                                  <= covered(CGRect(x: leftX, y: y, width: w, height: h), s, except: sel))
             let x = right ? rightX : max(margin, leftX)
-            ScrollView(showsIndicators: false) {
-                TagView(selection: $selection)
-                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { tagHeight = $0 }
+            VStack(spacing: 0) {
+                ScrollView(showsIndicators: false) {
+                    TagView(selection: $selection)
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { tagHeight = $0 }
+                }
+                .mask {     // a soft bottom edge when there is more to scroll
+                    VStack(spacing: 0) {
+                        Color.black
+                        LinearGradient(colors: [.black, .black.opacity(tagHeight + footHeight > h + 1 ? 0 : 1)], startPoint: .top, endPoint: .bottom).frame(height: 20)
+                    }
+                }
+                TagActions(selection: $selection)
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { footHeight = $0 }
             }
             .frame(width: w, height: h)
-            .mask {     // a soft bottom edge when there is more to scroll
-                VStack(spacing: 0) {
-                    Color.black
-                    LinearGradient(colors: [.black, .black.opacity(tagHeight > h + 1 ? 0 : 1)], startPoint: .top, endPoint: .bottom).frame(height: 20)
-                }
-            }
             .glass()
             .offset(x: x, y: y)
             .transition(.opacity.combined(with: .scale(scale: 0.96, anchor: right ? .topLeading : .topTrailing)))

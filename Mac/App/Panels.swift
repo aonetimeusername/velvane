@@ -13,7 +13,7 @@ struct WallpaperPanel: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline) {
-                Caps(hovered ?? currentName)                 // the name of the one under the pointer, else the chosen one
+                Heading(hovered ?? currentName)                 // the name of the one under the pointer, else the chosen one
                     .animation(nil, value: hovered)
                 Spacer()
                 WordButton("Choose from this Mac…") {
@@ -80,7 +80,7 @@ struct AddPanel: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline) {
-                Caps(pictures.isEmpty ? "On the desk" : "Your pictures")
+                Heading(pictures.isEmpty ? "On the desk" : "Your pictures")
                 Spacer()
                 WordButton("Choose from this Mac…") { close(); pick(model.addItemFromMac(.picture)) }
             }
@@ -96,7 +96,7 @@ struct AddPanel: View {
                     }
                 }
                 .frame(height: 64)
-                Caps("On the desk").padding(.top, 8)
+                Heading("On the desk").padding(.top, 8)
             }
             LazyVGrid(columns: columns, alignment: .leading, spacing: 14) {
                 specimen("Clock", sample(.clock)) { pick(model.addItem(.clock)) }
@@ -113,8 +113,8 @@ struct AddPanel: View {
                 }
             }
             HStack(alignment: .firstTextBaseline, spacing: 10) {
-                Caps("macOS widgets")
-                Text("Pinned in macOS's own widget layer, above the wallpaper.").font(.system(size: 11)).foregroundStyle(Look.dim)
+                Heading("macOS widgets")
+                Text("Velvane's widgets in macOS's own layer: they snap to its grid and don't animate.").font(.system(size: 11)).foregroundStyle(Look.dim)
             }
             .padding(.top, 8)
             HStack(spacing: 0) {
@@ -122,6 +122,17 @@ struct AddPanel: View {
                 widgetButton("Calendar") { model.addWidget(kind: "vitrina.label", family: 2); close() }
                 widgetButton("Clock") { model.addWidget(kind: "vitrina.clock", family: 1); close() }
                 widgetButton("Now playing") { model.addWidget(kind: "vitrina.nowplaying", family: 2); close() }
+            }
+            if model.widgetsBlocked {
+                HStack(alignment: .firstTextBaseline, spacing: 14) {
+                    Text("To show and move your macOS widgets here, Velvane needs Full Disk Access. Everything else works without it.")
+                        .font(.system(size: 11)).foregroundStyle(Look.dim).fixedSize(horizontal: false, vertical: true)
+                    WordButton("Open Settings ↗", weight: .regular) {
+                        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles") { NSWorkspace.shared.open(url) }
+                    }
+                    WordButton("Check again", weight: .regular) { model.refreshWidgets() }
+                }
+                .padding(.top, 2)
             }
         }
         .padding(16)
@@ -192,7 +203,7 @@ struct SettingsPanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Caps("Menu bar").padding(.horizontal, 8).padding(.top, 4)
+            Heading("Menu bar").padding(.horizontal, 8).padding(.top, 4)
             Button { MacTweak.openMenuBarSettings() } label: {
                 HStack { Text("Battery").font(Look.text).foregroundStyle(.white.opacity(0.85)); Spacer(); Text("Hide in System Settings ↗").font(Look.value) }
                     .padding(.horizontal, 8).frame(height: Look.row).contentShape(Rectangle())
@@ -200,19 +211,19 @@ struct SettingsPanel: View {
             .buttonStyle(.plain)
             .help("macOS's Menu Bar settings: switch Battery off there; the island shows the charge.")
             Toggle("Analog clock", isOn: Binding(get: { analog }, set: { analog = $0; MacTweak.analogClock.set($0) }))
-            Caps("Desktop").padding(.horizontal, 8).padding(.top, 10)
+            Heading("Desktop").padding(.horizontal, 8).padding(.top, 10)
             Toggle("Hide icons", isOn: Binding(get: { icons }, set: { icons = $0; MacTweak.hideDesktopIcons.set($0) }))
-            Caps("Pause the wallpaper").padding(.horizontal, 8).padding(.top, 10)
+            Heading("Pause the wallpaper").padding(.horizontal, 8).padding(.top, 10)
             Toggle("When windows cover it", isOn: $model.config.pauseWhenCovered)
             Toggle("On battery", isOn: $model.config.pauseOnBattery)
             Toggle("In Low Power Mode", isOn: $model.config.pauseInLowPower)
-            Caps("Velvane").padding(.horizontal, 8).padding(.top, 10)
+            Heading("Velvane").padding(.horizontal, 8).padding(.top, 10)
             Toggle("Open at login", isOn: Binding(get: { model.loginEnabled }, set: { model.setLaunchAtLogin($0) }))
             Toggle("Look for updates", isOn: Binding(get: { updates }, set: { updates = $0; Updater.enabled = $0; if $0 { updater.check() } }))
             if let r = updater.available {
                 WordButton("Velvane \(r.version) is out") { NSWorkspace.shared.open(r.page) }.padding(.horizontal, 8).frame(height: Look.row)
             }
-            Caps("Also by us").padding(.horizontal, 8).padding(.top, 10)
+            Heading("Also by us").padding(.horizontal, 8).padding(.top, 10)
             Button { NSWorkspace.shared.open(Studio.uncork("settings")) } label: {
                 HStack { Text("Uncork").font(Look.text).foregroundStyle(.white.opacity(0.85)); Spacer(); Text("Windows games on Mac ↗").font(Look.value) }
                     .padding(.horizontal, 8).frame(height: Look.row).contentShape(Rectangle())
@@ -241,7 +252,8 @@ struct IslandStage: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            IslandDemoView(frozenAt: model.isPreview ? 2.8 : nil, speed: model.config.island.speed, peeks: model.config.island.peekNewTrack)
+            IslandDemoView(frozenAt: model.isPreview ? 2.8 : nil, speed: model.config.island.speed, peeks: model.config.island.peekNewTrack,
+                           live: !model.isPreview)
                 .frame(width: 600, height: 200)
                 .scaleEffect(1.35, anchor: .top)
                 .frame(width: 810, height: 270, alignment: .top)
@@ -289,14 +301,20 @@ struct IslandStage: View {
                 column("Pages to swipe") {
                     group {
                         row("Timer", "A countdown by the notch that chimes when it's done.") { Toggle("Timer", isOn: $model.config.island.timer) }
-                        row("Calendar", "Today's next events, with Join for calls. New; macOS asks first.") { Toggle("Calendar", isOn: $model.config.island.calendar) }
+                        row("Calendar", "Today's next events, with Join for calls. macOS asks first.") { Toggle("Calendar", isOn: $model.config.island.calendar) }
                         row("Reminder", "A word under the notch before an event starts.") {
                             ValueRow(title: "Event reminder", value: $model.config.island.meetingAlert, choices: [(0, "Off"), (1, "1 min"), (5, "5 min"), (10, "10 min"), (15, "15 min")])
                         }
                         .disabled(!model.config.island.calendar)
                         row("Shelf", "Drop files on the notch; drag them out or AirDrop them.") { Toggle("Shelf", isOn: $model.config.island.shelf) }
-                        row("Mirror", "A camera page, on only while you look. New.") { Toggle("Mirror", isOn: $model.config.island.mirror) }
+                        row("Mirror", "A camera page, on only while you look.") { Toggle("Mirror", isOn: $model.config.island.mirror) }
                     }
+                    Button { NSWorkspace.shared.open(Studio.uncork("island")) } label: {
+                        HStack { Text("Uncork").font(Look.text).foregroundStyle(.white.opacity(0.85)); Spacer(); Text("Game launches ↗").font(Look.value).lineLimit(1).fixedSize() }
+                            .padding(.horizontal, 8).frame(height: Look.row).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .onHover { if $0 { hint = "Other apps can show their progress here. Uncork shows your game starting." } }
                 }
             }
             .toggleStyle(MarkToggleStyle())
@@ -307,7 +325,7 @@ struct IslandStage: View {
 
     private func column<C: View>(_ title: String, @ViewBuilder _ c: () -> C) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            Caps(title).padding(.horizontal, 8).padding(.bottom, 8)
+            Heading(title).padding(.horizontal, 8).padding(.bottom, 8)
             c()
         }
         .frame(width: 230, alignment: .topLeading)

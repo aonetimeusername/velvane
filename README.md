@@ -1,10 +1,10 @@
-<p align="center"><img src="docs/screenshots/app-desk.jpg" alt="Velvane: the desk in miniature, with its own menu bar" width="100%"></p>
-
 # Velvane
 
 Velvane dresses your Mac. A live wallpaper under your windows, a black island in the MacBook notch that plays your music and holds your files, and things of your own on the desk: a clock in Didot, a line of words in a frame, a cut-out photo, a looping video. You arrange it all in a window that is your desktop in miniature.
 
-**[Download Velvane 1.0](https://github.com/aonetimeusername/velvane/releases/latest/download/Velvane.dmg)** · macOS 15 or later · free, MIT · [Читать по-русски](README.ru.md)
+**[Download Velvane](https://github.com/aonetimeusername/velvane/releases/latest/download/Velvane.dmg)** · macOS 15 or later · free, MIT · [Читать по-русски](README.ru.md)
+
+<p align="center"><img src="docs/screenshots/app-desk.jpg" alt="Velvane: the desk in miniature, with its own menu bar" width="100%"></p>
 
 ## The window is your desk
 
@@ -35,14 +35,18 @@ Twelve loops ship with the app (Vortex, Nebula, Aurora, Ink, Eclipse, Night Clou
 
 ## The island
 
-A black island grows out of the notch when Spotify or Apple Music plays: the cover on the left, bars on the right that can follow the actual sound. Point at it and it opens like the one on iPhone: title, artist, a scrubber with the time left, and the controls. In the top corner it keeps the time; point there and the pages come in:
+A black island grows out of the notch when Spotify or Apple Music plays: the cover on the left, bars on the right that can follow the actual sound. Point at it and it opens like the one on iPhone: title, artist, a scrubber with the time left, and the controls.
+
+<p align="center"><img src="docs/island.gif" alt="The island: music starts, it opens on hover, pause, next track, music stops" width="70%"></p>
+
+In the top corner it keeps the time; point there and the pages come in:
 
 - **Shelf.** Drag files onto the notch and they wait in the island. Drag them out wherever you need them, open them, or send them all with AirDrop.
-- **Calendar** (new). Today's next events, a **Join** button for Zoom, Meet, Teams and FaceTime calls, and a word under the notch a few minutes before each event.
+- **Calendar.** Today's next events, a **Join** button for Zoom, Meet, Teams and FaceTime calls, and a word under the notch a few minutes before each event.
 - **Timer.** Counts down beside the notch and chimes.
-- **Mirror** (new). The Mac's camera, on only while the page shows.
+- **Mirror.** The Mac's camera, on only while the page shows.
 
-Swipe sideways with two fingers to turn the pages, down on the small island to open it, up to close it. It also shows the charge when you plug in and warns on low battery. Other apps can show their own live activities in it, a game starting or a download, through an [open format](docs/ISLAND-ACTIVITIES.md); [Uncork](https://uncorkmac.com/en/?src=velvane-github) already does. Macs without a notch get a pill at the top of the screen.
+Swipe sideways with two fingers to turn the pages, down on the small island to open it, up to close it. It also shows the charge when you plug in and warns on low battery. Other apps can show their own live activities in it, a game starting or a download, through an [open format](docs/ISLAND-ACTIVITIES.md); [Uncork](https://uncorkmac.com/en/?src=velvane-readme-island) already does. Macs without a notch get a pill at the top of the screen.
 
 <p align="center"><img src="docs/screenshots/app-island.jpg" alt="The island in close-up with its settings" width="100%"></p>
 
@@ -53,7 +57,7 @@ In **Settings**, Velvane can hide the icons on your desktop and put an analog cl
 ## Install
 
 1. [Download Velvane.dmg](https://github.com/aonetimeusername/velvane/releases/latest/download/Velvane.dmg), open it and drag Velvane into Applications.
-2. Open Velvane. The first time, a welcome screen over the wallpaper with **Begin**: it starts the wallpaper and the island, sets out a clock and two slideshows you can move or remove, and, if you leave those two ticked, hides the desktop icons and puts an analog clock in the menu bar.
+2. Open Velvane. The first time, a welcome screen opens over the wallpaper. **Begin** starts the wallpaper and the island, sets out a clock and two slideshows you can move or remove, and, if you leave those two ticked, hides the desktop icons and puts an analog clock in the menu bar.
 
 The app is signed with a Developer ID and notarized by Apple. Nothing needs a permission to start with; macOS asks only when you switch on the part that needs it:
 
@@ -91,7 +95,7 @@ xcodebuild -scheme Velvane -configuration Release
 
 ## Also by the author
 
-- [Uncork](https://uncorkmac.com/en/?src=velvane-github): Windows games on your Mac.
+- [Uncork](https://uncorkmac.com/en/?src=velvane-readme-footer): Windows games on your Mac.
 - [Thrum](https://github.com/aonetimeusername/thrum): haptic feedback for your MacBook's trackpad.
 
 MIT License. Made by [NAZAROFF.STUDIO](https://nazaroff.studio).

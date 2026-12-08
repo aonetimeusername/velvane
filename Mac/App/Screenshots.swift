@@ -47,6 +47,16 @@ enum Screenshots {
         ok = snapshot(Curtain(begin: {}).environmentObject(model).environment(\.colorScheme, .dark), window,
                       checks.appendingPathComponent("welcome-default.png")) && ok
         model.config.wallpaper = shown
+        let wide = DeskGeometry(screen: CGSize(width: 1920, height: 1080), menuBar: 25, notch: nil)
+        model.deskOverride = wide
+        let wideWindow = CGSize(width: 1180, height: wide.windowHeight(for: 1180))
+        for (name, root) in [("wide-desk", RootView()), ("wide-island", RootView(section: .island)), ("wide-tag", RootView(select: .item(clock.id)))] {
+            ok = snapshot(root.environmentObject(model).environment(\.colorScheme, .dark), wideWindow, checks.appendingPathComponent("\(name).png")) && ok
+        }
+        model.deskOverride = nil
+        model.widgetsBlocked = true
+        ok = snapshot(RootView(panel: .add).environmentObject(model).environment(\.colorScheme, .dark), window, checks.appendingPathComponent("add-no-disk-access.png")) && ok
+        model.widgetsBlocked = false
         let panels: [(String, IslandModel.Mode, Bool)] = [("panel-hidden", .hidden, true), ("panel-hidden-no-notch", .hidden, false),
                                                           ("panel-compact", .compact, true), ("panel-expanded", .expanded, true)]
         for (name, mode, hasNotch) in panels {
@@ -59,7 +69,7 @@ enum Screenshots {
         // widgets with the desktop's rounded corners (transparent outside), at the size macOS gives them
         let photo = Catalog.tilePictures(["set:cosmos"]).dropFirst(2).first.flatMap { ImageLoader.cgImage($0, maxPixel: 400) }
         ok = write(widget(LabelCalendarView(date: .now)), CGSize(width: 344, height: 164), dir.appendingPathComponent("widget-label.png")) && ok
-        ok = write(widget(LabelClockView(date: Date(timeIntervalSinceReferenceDate: 818_710_440))), CGSize(width: 164, height: 164), dir.appendingPathComponent("widget-clock.png")) && ok
+        ok = write(widget(LabelClockView(date: .now)), CGSize(width: 164, height: 164), dir.appendingPathComponent("widget-clock.png")) && ok
         ok = write(widget(PhotoFill(image: photo)), CGSize(width: 164, height: 164), dir.appendingPathComponent("widget-photo.png")) && ok
         ok = write(widget(NowPlayingTileView(state: .sample, artwork: SampleArt.image, wide: true)), CGSize(width: 344, height: 164), dir.appendingPathComponent("widget-nowplaying.png")) && ok
         print(ok ? "rendered screens to \(dir.path)" : "some screens failed")

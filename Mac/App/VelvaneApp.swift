@@ -60,12 +60,12 @@ struct VelvaneApp: App {
         Window("Velvane", id: "main") {
             RootView()
                 .environmentObject(model)
-                .frame(minWidth: 1120, minHeight: 680)
+                .frame(minWidth: DeskGeometry.minWindowWidth, minHeight: model.desk.windowHeight(for: DeskGeometry.minWindowWidth))
                 .preferredColorScheme(.dark)
                 .background(WindowShape(screen: model.desk.screen))
         }
         .windowStyle(.hiddenTitleBar)
-        .defaultSize(width: 1180, height: 1180 * model.desk.screen.height / max(1, model.desk.screen.width))
+        .defaultSize(width: 1180, height: model.desk.windowHeight(for: 1180))
         MenuBarExtra("Velvane", systemImage: "capsule.fill") {
             MenuBarContent().environmentObject(model)
         }
@@ -82,8 +82,6 @@ struct MenuBarContent: View {
         Button("Open Velvane…") { openWindow(id: "main"); NSApp.activate() }
         if model.engineState == "not running" { Button("Start the Wallpaper and the Island") { model.startEngine() } }
         Divider()
-        Button("Uncork: Windows Games on Your Mac") { NSWorkspace.shared.open(Studio.uncork("menu")) }
-        Divider()
         Button("Quit Velvane") { model.stopEngine(); NSApp.terminate(nil) }
     }
 }
@@ -91,14 +89,48 @@ struct MenuBarContent: View {
 /// The window keeps the screen's proportions, so the desk in it is the whole desk with nothing round it.
 struct WindowShape: NSViewRepresentable {
     var screen: CGSize
-    func makeNSView(context: Context) -> NSView {
-        let v = NSView()
-        DispatchQueue.main.async {
-            guard let w = v.window else { return }
-            w.contentAspectRatio = NSSize(width: max(1, screen.width), height: max(1, screen.height))
-            w.titlebarAppearsTransparent = true
+    func makeNSView(context: Context) -> ShapeKeeper { ShapeKeeper(screen: screen) }
+    func updateNSView(_ v: ShapeKeeper, context: Context) { v.screen = screen }
+}
+
+/// Holds its window to the screen's proportions. Dragging an edge already keeps them (contentAspectRatio); this also
+/// puts right a size the window gets any other way: a frame saved by an earlier version and put back at launch, a
+/// minimum size, zoom. Any of those left a black strip above and below the desk.
+final class ShapeKeeper: NSView {
+    var screen: CGSize { didSet { if screen != oldValue { fit() } } }
+    private var resizes: NSObjectProtocol?
+    private var fitting = false
+
+    init(screen: CGSize) { self.screen = screen; super.init(frame: .zero) }
+    required init?(coder: NSCoder) { fatalError("not from a nib") }
+
+    override func viewDidMoveToWindow() {
+        super.viewDidMoveToWindow()
+        if let resizes { NotificationCenter.default.removeObserver(resizes); self.resizes = nil }
+        guard let w = window else { return }
+        w.titlebarAppearsTransparent = true
+        resizes = NotificationCenter.default.addObserver(forName: NSWindow.didResizeNotification, object: w, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.fit() }
         }
-        return v
+        fit()
+        DispatchQueue.main.async { [weak self] in self?.fit() }     // after SwiftUI has put back a saved frame
     }
-    func updateNSView(_ v: NSView, context: Context) {}
+
+    private func fit() {
+        guard !fitting, let w = window, screen.width > 0, screen.height > 0 else { return }
+        w.contentAspectRatio = screen
+        guard !w.inLiveResize, let size = w.contentView?.bounds.size, size.width > 0 else { return }
+        let ratio = screen.width / screen.height
+        var width = size.width, height = (width / ratio).rounded()
+        if let room = w.screen?.visibleFrame, height > room.height {     // too tall for the screen: narrower instead
+            height = room.height.rounded(.down); width = (height * ratio).rounded()
+        }
+        guard abs(size.height - height) > 1 || abs(size.width - width) > 1 else { return }
+        fitting = true; defer { fitting = false }
+        var f = w.frame
+        let target = w.frameRect(forContentRect: NSRect(origin: .zero, size: NSSize(width: width, height: height))).size
+        f.origin.y += f.height - target.height                            // the top edge stays where it was
+        f.size = target
+        w.setFrame(f, display: true)
+    }
 }

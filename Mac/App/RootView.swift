@@ -37,14 +37,15 @@ struct RootView: View {
                     .scaleEffect(island ? 1.12 : 1, anchor: .top)
                     .allowsHitTesting(!island)
                 if island {
-                    Color.black.opacity(0.5).ignoresSafeArea()
+                    LinearGradient(stops: [.init(color: .black.opacity(0.5), location: 0), .init(color: .black.opacity(0.5), location: 0.36),
+                                           .init(color: .black.opacity(0.8), location: 0.46), .init(color: .black.opacity(0.8), location: 1)],
+                                   startPoint: .top, endPoint: .bottom).ignoresSafeArea()
                         .onTapGesture { withAnimation(.spring(response: 0.55, dampingFraction: 0.82)) { island = false } }
                         .transition(.opacity)
                     IslandStage(bar: bar).transition(.opacity)
                 }
                 MenuBarStrip(panel: $panel, island: $island, height: bar, updater: updater)
                 panels(width: g.size.width, bar: bar)
-                if model.widgetsBlocked && panel == nil && !island { widgetsNote.frame(maxHeight: .infinity, alignment: .bottom) }
                 if curtain { Curtain { finishWelcome() }.transition(.opacity) }
             }
             .frame(width: g.size.width, height: g.size.height)
@@ -108,27 +109,13 @@ struct RootView: View {
         }
     }
 
-    /// Only shown when macOS keeps the widget layout from Velvane.
-    private var widgetsNote: some View {
-        HStack(spacing: 14) {
-            Text("macOS keeps your widgets' layout private, so they aren't on this desk. Give Velvane Full Disk Access to see and move them.")
-                .font(.system(size: 12)).foregroundStyle(.white.opacity(0.8)).fixedSize(horizontal: false, vertical: true)
-            WordButton("Open") {
-                if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles") { NSWorkspace.shared.open(url) }
-            }
-            WordButton("Check again") { model.refreshWidgets() }
-        }
-        .padding(.horizontal, 16).padding(.vertical, 10)
-        .glass(radius: 12)
-        .frame(maxWidth: 640)
-        .padding(.bottom, 16)
-    }
-
     private func finishWelcome() {
         withAnimation(.easeInOut(duration: 0.45)) { curtain = false }
         model.config.onboarded = true
         model.startEngine()
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { withAnimation(Look.panel) { panel = .add } }
+        if let clock = model.config.items.first(where: { $0.kind == .clock }) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { withAnimation(Look.panel) { selection = .item(clock.id) } }
+        }
     }
 }
 
@@ -169,7 +156,7 @@ struct MenuBarStrip: View {
                 }
                 TimelineView(.periodic(from: .now, by: 30)) { t in
                     HStack(spacing: 12) {
-                        if let p = Charge.percent() { Text("\(p)%").font(Look.number()).foregroundStyle(.white.opacity(0.85)) }
+                        if let p = model.isPreview ? 82 : Charge.percent() { Text("\(p)%").font(Look.number()).foregroundStyle(.white.opacity(0.85)) }
                         Text(t.date.formatted(date: .omitted, time: .shortened)).font(Look.number()).foregroundStyle(.white.opacity(0.85))
                     }
                 }
@@ -242,6 +229,9 @@ struct Curtain: View {
                     }
                     .padding(.horizontal, -8)              // the rows' own inset, so the words line up with the name
                     .frame(width: 300)
+                    Text("Begin starts the wallpaper and the island and sets out a clock and two slideshows. Change any of it later in Settings.")
+                        .font(.system(size: 12)).foregroundStyle(.white.opacity(0.6))
+                        .frame(width: 300, alignment: .leading).fixedSize(horizontal: false, vertical: true)
                     OutlineButton("Begin") {
                         if icons, !MacTweak.hideDesktopIcons.isOn { MacTweak.hideDesktopIcons.set(true) }
                         if clock, !MacTweak.analogClock.isOn { MacTweak.analogClock.set(true) }

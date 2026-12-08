@@ -186,9 +186,9 @@ struct IslandScript {
         }
         let sphere = Catalog.file("sets/nature/sea.jpg").flatMap { ImageLoader.cgImage($0, maxPixel: 300) }
         return IslandScript(notch: notch, tracks: [
-            track("Midnight Silver", "Harbour Lights", 214, sphere),
-            track("Low Orbit", "Pale Hours", 187, cover("saturn.jpg")),
-            track("Nebula Drive", "Okto", 241, cover("nebula.jpg")),
+            track("Gymnopédie No. 1", "Erik Satie", 185, sphere),
+            track("Für Elise", "Ludwig van Beethoven", 175, cover("saturn.jpg")),
+            track("Nocturne in E-flat", "Frédéric Chopin", 270, cover("nebula.jpg")),
         ], motion: motion, peeks: peeks)
     }
 }

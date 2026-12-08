@@ -26,6 +26,9 @@ final class AppModel: ObservableObject {
     var deskNowPlaying: NowPlayingState? { preview ? .sample : NowPlayingState.load() }
     var deskArtwork: CGImage? { preview ? SampleArt.image : Thumbs.image(AppGroup.nowPlayingArtworkURL, 300) }
 
+    /// Screenshots of other Macs: a 16:9 screen without a notch, say (nil: this Mac, or the sample MacBook).
+    var deskOverride: DeskGeometry?
+
     init(preview: Bool = false) {
         self.preview = preview
         config = preview ? VelvaneConfig() : VelvaneConfig.load()

@@ -29,6 +29,6 @@ struct NowPlayingState: Codable, Equatable {
         try enc.encode(self).write(to: AppGroup.nowPlayingURL, options: .atomic)
     }
 
-    static let sample = NowPlayingState(source: "Spotify", title: "Midnight Silver", artist: "Harbour Lights", album: "Night Desk",
-                                        duration: 214, position: 81, playing: true, updated: .now, trackID: nil)
+    static let sample = NowPlayingState(source: "Spotify", title: "Gymnopédie No. 1", artist: "Erik Satie", album: "Gymnopédies",
+                                        duration: 185, position: 63, playing: true, updated: .now, trackID: nil)
 }

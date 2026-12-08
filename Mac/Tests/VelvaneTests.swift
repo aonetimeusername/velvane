@@ -176,7 +176,7 @@ final class VelvaneTests: XCTestCase {
 
     func testIslandSubtitleSkipsAMissingArtist() {
         var s = NowPlayingState.sample
-        XCTAssertEqual(IslandModel.subtitle(s), "Harbour Lights · Spotify")
+        XCTAssertEqual(IslandModel.subtitle(s), "Erik Satie · Spotify")
         s.artist = ""
         XCTAssertEqual(IslandModel.subtitle(s), "Spotify")
     }

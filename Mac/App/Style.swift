@@ -1,13 +1,12 @@
 import SwiftUI
 
-// The app's look in one place: black, white and glass; Didot only for the name and small capital labels; SF Pro
-// for everything else. Nothing is filled grey, buttons are words. Change the look here, not in the screens.
+// The app's look in one place: black, white and glass; Didot only for the name; SF Pro for everything else,
+// group heads included. Nothing is filled grey, buttons are words. Change the look here, not in the screens.
 
 enum Look {
     static func title(_ s: CGFloat) -> Font { .custom("Didot", size: s) }
     static let line = Color.white.opacity(0.14)
     static let dim = Color.white.opacity(0.55)
-    static let label = Color.white.opacity(0.65)
     static let row: CGFloat = 28
     static let text = Font.system(size: 13)
     static let value = Font.system(size: 13, weight: .medium)
@@ -16,13 +15,13 @@ enum Look {
     static let hover = Animation.easeOut(duration: 0.12)
 }
 
-/// A small label in Didot capitals, spaced out: the heads of groups and the names on tags.
-struct Caps: View {
+/// The head of a group and the name on a tag, as macOS sets them (Finder's sidebar, System Settings): small
+/// semibold SF Pro, as typed, dimmed. The things on the desk carry the style; the app around them stays plain.
+struct Heading: View {
     var text: String
-    var size: CGFloat = 12
-    init(_ text: String, size: CGFloat = 12) { self.text = text; self.size = size }
+    init(_ text: String) { self.text = text }
     var body: some View {
-        Text(text.uppercased()).font(Look.title(size)).tracking(size * 0.22).foregroundStyle(Look.label).lineLimit(1)
+        Text(text).font(.system(size: 11, weight: .semibold)).foregroundStyle(Look.dim).lineLimit(1)
     }
 }
 

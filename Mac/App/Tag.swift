@@ -1,8 +1,8 @@
 import AppKit
 import SwiftUI
 
-/// The tag on the desk: everything about the selected thing, beside it. Rows, no headings; the thing's name in
-/// small capitals on top, where it is and the actions at the bottom.
+/// The tag on the desk: everything about the selected thing, beside it, in rows: the thing's name on top, where it
+/// is and the actions at the bottom.
 struct TagView: View {
     @EnvironmentObject var model: AppModel
     @Binding var selection: DeskSelection?
@@ -20,17 +20,52 @@ struct TagView: View {
                 EmptyView()
             }
         }
-        .padding(.vertical, 12).padding(.horizontal, 8)
+        .padding(.top, 12).padding(.bottom, 2).padding(.horizontal, 8)
     }
 }
 
-/// The tag's top line: the name in Didot capitals, and a close mark.
+/// The tag's bottom line for whatever is selected. It sits under the rows, outside their scroll, so Duplicate and
+/// Remove stay in sight on a short screen.
+struct TagActions: View {
+    @EnvironmentObject var model: AppModel
+    @Binding var selection: DeskSelection?
+
+    var body: some View {
+        Group {
+            switch selection {
+            case let .item(id):
+                if let item = model.config.items.first(where: { $0.id == id }) {
+                    TagFoot(x: item.x, y: item.y, duplicate: { selection = model.duplicateItem(id).map { .item($0) } }) {
+                        withAnimation(Look.panel) { selection = nil; model.config.items.removeAll { $0.id == id } }
+                    }
+                }
+            case let .tile(id):
+                if let tile = model.config.tiles.first(where: { $0.id == id }) {
+                    TagFoot(x: tile.x, y: tile.y, duplicate: { selection = model.duplicateTile(id).map { .tile($0) } }) {
+                        withAnimation(Look.panel) { selection = nil; model.config.tiles.removeAll { $0.id == id } }
+                    }
+                }
+            case let .widget(id):
+                if let widget = model.placedWidgets.first(where: { $0.id == id }) {
+                    TagFoot(x: widget.frame.minX, y: widget.frame.minY, duplicate: nil) {
+                        withAnimation(Look.panel) { model.applyWidget(.remove(id: widget.id)); selection = nil }
+                    }
+                }
+            default:
+                EmptyView()
+            }
+        }
+        .padding(.horizontal, 8).padding(.bottom, 12)
+    }
+}
+
+/// The tag's top line: the thing's name, and a close mark.
 private struct TagHead: View {
     var title: String
     @Binding var selection: DeskSelection?
     var body: some View {
         HStack {
-            Caps(title)
+            Heading(title)
             Spacer()
             WordButton("Done", weight: .regular) { withAnimation(Look.panel) { selection = nil } }.font(.system(size: 11))
         }
@@ -107,19 +142,15 @@ struct ItemTag: View {
             ValueRow(title: "Behind", value: $item.backdrop, choices: [(.none, "Nothing"), (.card, "Card"), (.glass, "Glass")])
         }
         HairlineSlider(title: "Opacity", value: $item.opacity, range: 0.15...1, text: "\(Int(item.opacity * 100))")
-        TagFoot(x: item.x, y: item.y, duplicate: { selection = model.duplicateItem(item.id).map { .item($0) } }) {
-            let id = item.id
-            withAnimation(Look.panel) { selection = nil; model.config.items.removeAll { $0.id == id } }
-        }
     }
 
     /// Everything about how words and clocks look.
     @ViewBuilder private var words: some View {
-        Caps("Font", size: 10).padding(.horizontal, 8).padding(.top, 4)
+        Heading("Font").padding(.horizontal, 8).padding(.top, 4)
         FontGrid(selected: $item.font)
         HairlineSlider(title: "Size", value: $item.fontSize, range: 12...240, text: "\(Int(item.fontSize))")
         HairlineSlider(title: "Spacing", value: $item.tracking, range: 0...0.5, text: "\(Int(item.tracking * 100))")
-        Caps("Colour", size: 10).padding(.horizontal, 8).padding(.top, 4)
+        Heading("Colour").padding(.horizontal, 8).padding(.top, 4)
         HStack(spacing: 10) {
             ForEach([DeskItem.Ink.white, .black, .silver], id: \.self) { ink in
                 Button { item.ink = ink } label: { InkDot(ink: ink, selected: item.ink == ink) }.buttonStyle(.plain).help(DeskItem.inkName(ink))
@@ -141,7 +172,7 @@ struct ItemTag: View {
             Spacer()
         }
         .padding(.horizontal, 8).frame(height: Look.row)
-        Caps("Frame", size: 10).padding(.horizontal, 8).padding(.top, 4)
+        Heading("Frame").padding(.horizontal, 8).padding(.top, 4)
         SwatchRow(values: DeskItem.Frame.allCases, selected: $item.frameStyle, size: CGSize(width: 34, height: 26)) { f in
             FrameSwatch(frame: f).help(DeskItem.frameName(f))
         }
@@ -198,7 +229,7 @@ private struct FrameSwatch: View {
         let w: CGFloat = 26, h: CGFloat = 18
         ZStack {
             switch frame {
-            case .none: Text("Aa").font(.system(size: 10)).foregroundStyle(.white)
+            case .none: Text("None").font(.system(size: 10)).foregroundStyle(.white).fixedSize()
             case .line: Rectangle().strokeBorder(Color.white, lineWidth: 1)
             case .double: ZStack { Rectangle().strokeBorder(Color.white, lineWidth: 1); Rectangle().strokeBorder(Color.white, lineWidth: 0.6).padding(3) }
             case .rounded: RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(Color.white, lineWidth: 1)
@@ -243,10 +274,6 @@ struct TileTag: View {
         }), choices: [("black", "Black"), ("white", "White"), ("off", "Off")])
         HairlineSlider(title: "Size", value: $tile.size, range: 60...600, text: "\(Int(tile.size))")
         HairlineSlider(title: "Corners", value: $tile.corner, range: 0...60, text: "\(Int(tile.corner))")
-        TagFoot(x: tile.x, y: tile.y, duplicate: { selection = model.duplicateTile(tile.id).map { .tile($0) } }) {
-            let id = tile.id
-            withAnimation(Look.panel) { selection = nil; model.config.tiles.removeAll { $0.id == id } }
-        }
     }
 }
 
@@ -282,9 +309,6 @@ struct WidgetTag: View {
             }
             Text("A macOS widget: it sits in Notification Center's layer and can't move by itself.")
                 .font(.system(size: 11)).foregroundStyle(Look.dim).fixedSize(horizontal: false, vertical: true).padding(.horizontal, 8).padding(.top, 4)
-            TagFoot(x: widget.frame.minX, y: widget.frame.minY, duplicate: nil) {
-                withAnimation(Look.panel) { model.applyWidget(.remove(id: widget.id)); selection = nil }
-            }
         }
     }
 }

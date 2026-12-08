@@ -50,10 +50,10 @@ struct IslandPreview: View {
     }
 }
 
-/// A cover for previews (an op-art sphere from the bundled tile set).
+/// A cover for previews and screenshots: the moonlit sea from the bundled set, sharp enough for a wide widget.
 enum SampleArt {
     static let image: CGImage? = {
-        if let u = Catalog.file("sets/nature/sea.jpg") { return ImageLoader.cgImage(u, maxPixel: 200) }
+        if let u = Catalog.file("sets/nature/sea.jpg") { return ImageLoader.cgImage(u, maxPixel: 800) }
         return nil
     }()
 }
