@@ -9,32 +9,37 @@ enum IslandAccess: Equatable { case notAsked, allowed, denied }
 struct IslandMirror {
     var access: IslandAccess = .notAsked
     var on = false
-    var session: AVCaptureSession?
+    /// The camera has started (its picture shows); until then the page says it's starting.
+    var running = false
+    /// The camera's picture, attached to the session before the session starts.
+    var preview: AVCaptureVideoPreviewLayer?
 }
 
-/// The camera's picture, flipped like a mirror, filling its frame.
+/// The camera's picture: the whole frame, as a video call shows it, flipped like a mirror.
 struct CameraPreview: NSViewRepresentable {
-    var session: AVCaptureSession
+    var layer: AVCaptureVideoPreviewLayer
 
     func makeNSView(context: Context) -> NSView {
         let view = NSView()
-        let layer = AVCaptureVideoPreviewLayer(session: session)
-        layer.videoGravity = .resizeAspectFill
         view.layer = layer
         view.wantsLayer = true
-        mirror(layer)
         return view
     }
 
     func updateNSView(_ view: NSView, context: Context) {
-        guard let layer = view.layer as? AVCaptureVideoPreviewLayer else { return }
-        if layer.session !== session { layer.session = session }
-        mirror(layer)
+        if view.layer !== layer { view.layer = layer }
     }
 
-    private func mirror(_ layer: AVCaptureVideoPreviewLayer) {
-        guard let c = layer.connection, c.isVideoMirroringSupported else { return }
-        c.automaticallyAdjustsVideoMirroring = false
-        c.isVideoMirrored = true
+    /// The preview for a session that isn't running yet: attaching it then is cheap, so it can be done on the main
+    /// thread, and the session's start (the slow part) builds the picture's path in one go off it.
+    static func layer(for session: AVCaptureSession) -> AVCaptureVideoPreviewLayer {
+        let layer = AVCaptureVideoPreviewLayer(session: session)
+        layer.videoGravity = .resizeAspect
+        layer.backgroundColor = .clear
+        if let c = layer.connection, c.isVideoMirroringSupported {
+            c.automaticallyAdjustsVideoMirroring = false
+            c.isVideoMirrored = true
+        }
+        return layer
     }
 }

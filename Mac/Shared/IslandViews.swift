@@ -929,10 +929,23 @@ struct IslandView: View {
     private func mirrorPage(_ f: IslandFrame) -> some View {
         let here = f.shown(.mirror), r = f.pageBodyRect
         return Group {
-            if model.mirror.on, let session = model.mirror.session {
-                CameraPreview(session: session)
-                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                    .overlay(alignment: .topTrailing) { IslandChip(title: "Turn Off") { onControl("mirror:stop") }.padding(8) }
+            if model.mirror.on, let preview = model.mirror.preview {
+                // the camera's whole 16:9 frame, as a call shows it, not cropped to the page's wide strip
+                ZStack {
+                    RoundedRectangle(cornerRadius: 16, style: .continuous).fill(.white.opacity(0.08))
+                    CameraPreview(layer: preview)
+                    if !model.mirror.running {
+                        HStack(spacing: 8) {
+                            ProgressView().controlSize(.small).environment(\.colorScheme, .dark)
+                            Text("Starting camera…").font(.system(size: 12)).foregroundStyle(.white.opacity(0.6))
+                        }
+                        .transition(.opacity)
+                    }
+                }
+                .aspectRatio(16 / 9, contentMode: .fit)
+                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .overlay(alignment: .topTrailing) { IslandChip(title: "Turn Off") { onControl("mirror:stop") }.padding(8) }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 HStack(alignment: .top, spacing: 16) {
                     Image(systemName: "person.crop.square").font(.system(size: 30, weight: .light)).frame(width: 44, height: 44)

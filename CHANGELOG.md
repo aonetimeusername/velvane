@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3
+
+- The island's mirror turns on every time. Before, the camera came back black once it had been turned off, whether with Turn Off, by closing the island or by leaving the page.
+- The mirror shows the camera's whole frame, as a video call does, instead of a wide strip with the top and bottom cut off.
+- The island no longer stalls while the camera starts: the frame appears at once and says the camera is starting, and the picture follows as soon as the camera is ready.
+
 ## 1.0.2
 
 - The window keeps your screen's shape, so there's no black strip along the bottom on 16:9 displays.

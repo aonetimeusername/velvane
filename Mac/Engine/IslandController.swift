@@ -1,4 +1,5 @@
 import AppKit
+import AVFoundation
 import OSLog
 import SwiftUI
 
@@ -158,6 +159,7 @@ final class IslandController {
     private let calendarFeed = CalendarFeed()
     private let shareWatcher = ShareWatcher()
     private let camera = MirrorCamera()
+    private var mirrorOpening = false       // a click on Turn On Camera is waiting for the session
     private var announced: Set<String> = []          // events already announced before they start
     private let meter = AudioMeter()
     private var meterStop: DispatchWorkItem?
@@ -199,6 +201,14 @@ final class IslandController {
             self.updateActivities()
         }
         observers.append((ws, terminated))
+        // a camera that fails while the mirror shows goes back to its button instead of a black picture
+        let cameraFailed = NotificationCenter.default.addObserver(forName: AVCaptureSession.runtimeErrorNotification, object: nil, queue: .main) { [weak self] n in
+            guard let self, let failed = n.object as? AVCaptureSession, failed === self.store.model.mirror.preview?.session else { return }
+            let error = n.userInfo?[AVCaptureSessionErrorKey] as? Error
+            islandLog.error("mirror: camera failed: \(error?.localizedDescription ?? "unknown", privacy: .public)")
+            self.stopMirror()
+        }
+        observers.append((NotificationCenter.default, cameraFailed))
         for name in [NSWorkspace.activeSpaceDidChangeNotification, NSWorkspace.didActivateApplicationNotification] {
             observe(ws, name) { [weak self] in
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { self?.checkFullScreen() }
@@ -246,6 +256,8 @@ final class IslandController {
         if !m.pages.contains(currentPage) { currentPage = .music }
         if s.calendar && !EngineDebug.hidden { calendarFeed.start() } else { calendarFeed.stop() }
         if !s.mirror { stopMirror() }
+        // the first camera lookup in a run loads macOS's camera plumbing (0.2 s, once 1.8 s): done ahead, unseen
+        if s.mirror && !EngineDebug.hidden { camera.prepare(after: 3) }
         store.model.mirror.access = MirrorCamera.access
         store.page = Double(m.index(of: currentPage) ?? 0)       // a page switched off: back to music, no slide
         if pauseChanged { pauseWork?.cancel(); pauseWork = nil; pausedHidden = false }
@@ -473,14 +485,32 @@ final class IslandController {
     private func handleMirror(_ what: String) {
         switch what {
         case "start":
-            camera.start { [weak self] on in
+            guard !store.model.mirror.on, !mirrorOpening else { return }
+            mirrorOpening = true
+            camera.open { [weak self] session in
                 guard let self else { return }
+                self.mirrorOpening = false
                 self.store.model.mirror.access = MirrorCamera.access
-                islandLog.notice("mirror: camera \(on ? "on" : "not on", privacy: .public)")
-                // still on the mirror page of an open island? otherwise don't leave the camera running
-                guard on, self.currentPage == .mirror, self.store.model.mode == .expanded else { if on { self.camera.stop() }; return }
-                self.store.model.mirror.session = self.camera.session
+                // still on the mirror page of an open island? otherwise don't start the camera at all
+                guard let session, self.currentPage == .mirror, self.store.model.mode == .expanded else {
+                    islandLog.notice("mirror: camera not on")
+                    self.camera.stop()
+                    return
+                }
+                // the picture's frame shows at once, saying it's starting; the camera powers up off the main thread
+                let preview = CameraPreview.layer(for: session)
+                self.store.model.mirror.preview = preview
+                self.store.model.mirror.running = false
                 self.store.model.mirror.on = true
+                self.camera.run(session) { [weak self] running in
+                    guard let self, self.store.model.mirror.preview === preview else { return }
+                    islandLog.notice("mirror: camera \(running ? "on" : "not on", privacy: .public)")
+                    if running {
+                        withAnimation(.easeOut(duration: 0.2)) { self.store.model.mirror.running = true }
+                    } else {
+                        self.stopMirror()
+                    }
+                }
             }
         case "stop": stopMirror()
         case "settings":
@@ -490,15 +520,17 @@ final class IslandController {
     }
 
     private func stopMirror() {
+        camera.stop()   // also lets go of a session still opening
         guard store.model.mirror.on else { return }
         store.model.mirror.on = false
-        camera.stop()
+        store.model.mirror.running = false
+        store.model.mirror.preview = nil
         islandLog.notice("mirror: camera off")
     }
 
     private func show(page p: IslandModel.Page) {
         guard let i = store.model.index(of: p) else { return }
-        if p != .mirror { stopMirror() }
+        if p != .mirror { stopMirror() } else { camera.prepare() }
         currentPage = p
         withAnimation(.spring(motion.page)) { store.page = Double(i) }
     }
@@ -884,6 +916,7 @@ final class IslandController {
             withAnimation(.spring(motion.spring(from: old, to: mode))) { store.pose = target }
             if mode == .expanded && old != .expanded { pruneShelf() }
             if mode != .expanded { stopMirror() }
+            if mode == .expanded && old != .expanded && currentPage == .mirror { camera.prepare() }
             if mode == .expanded && old != .expanded && settings.haptics {
                 NSHapticFeedbackManager.defaultPerformer.perform(.levelChange, performanceTime: .now)
             }
